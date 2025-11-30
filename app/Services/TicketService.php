@@ -7,6 +7,7 @@ use App\Models\Ticket;
 use App\Models\Department;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Log;
 
 class TicketService
 {
@@ -31,6 +32,8 @@ class TicketService
         } catch (\Exception $e) {
             // Create ticket in main database to not lose the ticket
             $data['error'] = 'Failed to store in department DB: ' . $e->getMessage();
+            //log the error
+            Log::error($data['error']);
             return $this->ticketRepository->create('master', $data);
         }
     }
