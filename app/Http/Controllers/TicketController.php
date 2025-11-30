@@ -27,12 +27,12 @@ class TicketController extends Controller
     public function store(StoreTicketRequest $request)
     {
         try {
-            $ticket = $this->ticketService->createTicket($request->validated());
+            $ticketUuid = $this->ticketService->createTicket($request->validated());
 
             return redirect()
                 ->route('tickets.index')
                 //@TODO get the ticket ID from the created ticket
-                ->with('success', 'Your ticket has been submitted successfully! Ticket ID: #555');
+                ->with('success', 'Your ticket has been submitted successfully! <br/>Ticket ID: #' . $ticketUuid);
         } catch (\Exception $e) {
             return redirect()
                 ->back()
