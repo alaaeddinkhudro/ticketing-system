@@ -20,18 +20,19 @@ class TicketService
     /**
      * Create a new ticket and store in both main and department database
      */
-    public function createTicket(array $data): bool
+    public function createTicket(array $data): string
     {   
         // Store department key
         $departmentKey = $data['department'].'_db';
 
-        // Create ticket in main database
-        $this->ticketRepository->create('master', $data);
-
-        // Store in department-specific database
-        $this->ticketRepository->create($departmentKey, $data);
-
-        return true;
+        try {
+            // Store in department-specific database
+            return $this->ticketRepository->create($departmentKey, $data);
+        } catch (\Exception $e) {
+            // Create ticket in main database to not lose the ticket
+            $data['error'] = 'Failed to store in department DB: ' . $e->getMessage();
+            return $this->ticketRepository->create('master', $data);
+        }
     }
 
 }

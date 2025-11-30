@@ -18,7 +18,6 @@
         
         <form action="{{ route('tickets.store') }}" method="POST">
             @csrf
-            <input type="hidden" name="status" value="open">
             <div class="mb-4">
                 <label for="name" class="block text-sm font-medium mb-2">Name</label>
                 <input type="text" id="name" name="name" value="{{ old('name') }}"

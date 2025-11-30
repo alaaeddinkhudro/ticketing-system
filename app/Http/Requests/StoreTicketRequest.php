@@ -22,7 +22,6 @@ class StoreTicketRequest extends FormRequest
             'department' => ['required', 'string'],
             'description' => ['required', 'string', 'min:10'],
             'priority' => ['required', 'in:low,medium,high'],
-            'status' => ['required', 'in:open']
         ];
     }
 
