@@ -34,4 +34,16 @@ class TicketRepository
         return $id;
     }
 
+    /**
+     * Get all tickets from a specific database connection
+     */
+    public function getAllTickets(string $connectionName): array
+    {
+        return DB::connection($connectionName)
+            ->table('tickets')
+            ->select(['id', 'name', 'email', 'issue', 'department', 'priority', 'status', 'error', 'created_at'])
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->toArray();
+    }
 }

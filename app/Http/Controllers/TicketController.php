@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\DepartmentType;
 use App\Http\Requests\StoreTicketRequest;
 use App\Services\TicketService;
 use Illuminate\Http\Request;
@@ -21,7 +22,8 @@ class TicketController extends Controller
      */
     public function index()
     {   
-        return view('ticket_form');
+        $departments = DepartmentType::cases();
+        return view('ticket_form', compact('departments'));
     }
 
     public function store(StoreTicketRequest $request)

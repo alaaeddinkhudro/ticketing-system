@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\DepartmentType;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreTicketRequest extends FormRequest
 {
@@ -15,11 +17,13 @@ class StoreTicketRequest extends FormRequest
 
     public function rules(): array
     {
+        $departmentValues = array_column(DepartmentType::cases(), 'value');
+        
         return [
             'name' => ['required', 'string', 'max:250'],
             'email' => ['required', 'email', 'max:250'],
             'issue' => ['required', 'string', 'max:250'],
-            'department' => ['required', 'string'],
+            'department' => ['required', 'string', Rule::in($departmentValues)],
             'description' => ['required', 'string', 'min:10'],
             'priority' => ['required', 'in:low,medium,high'],
         ];

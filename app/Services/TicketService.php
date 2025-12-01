@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\DepartmentType;
 use App\Repositories\TicketRepository;
 use App\Models\Ticket;
 use App\Models\Department;
@@ -38,4 +39,26 @@ class TicketService
         }
     }
 
+    /**
+     * Get all tickets from all department databases
+     */
+    public function getAllTickets(): array
+    {
+        $allTickets = [];
+        $allDepartments = array_merge(
+            ['master'],
+            array_map(fn($d) => $d->value . '_db', DepartmentType::cases())
+        );
+
+        foreach ($allDepartments as $departmentKey) {
+            try {
+                $tickets = $this->ticketRepository->getAllTickets($departmentKey);
+                $allTickets = array_merge($allTickets, $tickets);
+            } catch (\Exception $e) {
+                Log::error('Error fetching tickets for ' . $departmentKey . ': ' . $e->getMessage());
+            }
+        }
+
+        return $allTickets;
+    }
 }

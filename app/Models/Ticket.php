@@ -13,7 +13,7 @@ class Ticket extends Model
     /**
      * NOTE: as the connection for this model is set dynamically in the repository,
      * we do not specify a $connection property here.
-     * UUID generation is handled by HasUuids trait.
+     * UUID generation is handled by HasUuids trait for eloquent, and in the repository for the DB.
      */
     
     protected $fillable = [
