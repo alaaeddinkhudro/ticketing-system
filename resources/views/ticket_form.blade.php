@@ -18,47 +18,51 @@
         
         <form action="{{ route('tickets.store') }}" method="POST">
             @csrf
-            <div class="mb-4">
-                <label for="name" class="block text-sm font-medium mb-2">Name</label>
-                <input type="text" id="name" name="name" value="{{ old('name') }}"
-                    class="w-full px-4 py-2 rounded-md border border-[#e3e3e0] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-500 @enderror">
-                @error('name')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+            <div class="flex flex-col md:flex-row gap-4 w-full">
+                <div class="mb-4 w-full">
+                    <label for="name" class="block text-sm font-medium mb-2">Name</label>
+                    <input type="text" id="name" name="name" value="{{ old('name') }}"
+                        class="w-full px-4 py-2 rounded-md border border-[#e3e3e0] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-500 @enderror">
+                    @error('name')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+    
+                <div class="mb-4 w-full">
+                    <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}"
+                        class="w-full px-4 py-2 rounded-md border border-[#e3e3e0] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 @error('email') border-red-500 @enderror">
+                    @error('email')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
 
-            <div class="mb-4">
-                <label for="email" class="block text-sm font-medium mb-2">Email</label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}"
-                    class="w-full px-4 py-2 rounded-md border border-[#e3e3e0] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 @error('email') border-red-500 @enderror">
-                @error('email')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <div class="flex flex-col md:flex-row gap-4 w-full">
+                <div class="mb-4 w-full">
+                    <label for="issue" class="block text-sm font-medium mb-2">Issue</label>
+                    <input type="text" id="issue" name="issue" value="{{ old('issue') }}"
+                        class="w-full px-4 py-2 rounded-md border border-[#e3e3e0] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 @error('issue') border-red-500 @enderror">
+                    @error('issue')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
 
-            <div class="mb-4">
-                <label for="issue" class="block text-sm font-medium mb-2">Issue</label>
-                <input type="text" id="issue" name="issue" value="{{ old('issue') }}"
-                    class="w-full px-4 py-2 rounded-md border border-[#e3e3e0] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 @error('issue') border-red-500 @enderror">
-                @error('issue')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="mb-6">
-                <label for="department" class="block text-sm font-medium mb-2">Issue Type</label>
-                <select id="department" name="department"
-                    class="w-full px-4 py-2 rounded-md border border-[#e3e3e0] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="" disabled {{ old('department') ? '' : 'selected' }}>Select Issue Type</option>
-                    <option value="technical" {{ old('department') == 'technical' ? 'selected' : '' }}>Technical Issues</option>
-                    <option value="account" {{ old('department') == 'account' ? 'selected' : '' }}>Account & Billing</option>
-                    <option value="product" {{ old('department') == 'product' ? 'selected' : '' }}>Product & Service</option>
-                    <option value="general" {{ old('department') == 'general' ? 'selected' : '' }}>General Inquiry</option>
-                    <option value="feedback" {{ old('department') == 'feedback' ? 'selected' : '' }}>Feedback & Suggestions</option>
-                </select>
-                @error('department')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                <div class="mb-6 w-full">
+                    <label for="department" class="block text-sm font-medium mb-2">Issue Type</label>
+                    <select id="department" name="department"
+                        class="w-full px-4 py-2 rounded-md border border-[#e3e3e0] bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="" disabled {{ old('department') ? '' : 'selected' }}>Select Issue Type</option>
+                        @foreach($departments as $department)
+                            <option value="{{ $department->value }}" {{ old('department') == $department->value ? 'selected' : '' }}>
+                                {{ $department->label() }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('department')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
             
             <div class="mb-4">
