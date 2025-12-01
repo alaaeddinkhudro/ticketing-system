@@ -8,10 +8,12 @@ use Illuminate\Support\Str;
 
 class Ticket extends Model
 {
+    use HasUuids;
+    
     /**
      * NOTE: as the connection for this model is set dynamically in the repository,
      * we do not specify a $connection property here.
-     * and we handle UUID generation in repository.
+     * UUID generation is handled by HasUuids trait.
      */
     
     protected $fillable = [
@@ -24,4 +26,7 @@ class Ticket extends Model
         'status',
         'priority',
     ];
+
+    public $incrementing = false;
+    protected $keyType = 'string';
 }
