@@ -25,7 +25,7 @@ class TicketService
     public function createTicket(array $data): string
     {   
         // Store department key
-        $departmentKey = $data['department'].'_db';
+        $departmentKey = $data['department'];
 
         try {
             // Store in department-specific database
@@ -47,7 +47,7 @@ class TicketService
         $allTickets = [];
         $allDepartments = array_merge(
             ['master'],
-            array_map(fn($d) => $d->value . '_db', DepartmentType::cases())
+            array_map(fn($d) => $d->value, DepartmentType::cases())
         );
 
         foreach ($allDepartments as $departmentKey) {

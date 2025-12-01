@@ -47,7 +47,7 @@ return [
         ],
 
         // Department-specific database connections
-        'technical_db' => [
+        'technical' => [
             'driver' => 'mysql',
             'host' => env('TECHNICAL_DB_HOST', '127.0.0.1'),
             'port' => env('TECHNICAL_DB_PORT', '3306'),
@@ -62,7 +62,7 @@ return [
             'engine' => null,
         ],
 
-        'account_db' => [
+        'account' => [
             'driver' => 'mysql',
             'host' => env('ACCOUNT_DB_HOST', '127.0.0.1'),
             'port' => env('ACCOUNT_DB_PORT', '3306'),
@@ -77,7 +77,7 @@ return [
             'engine' => null,
         ],
 
-        'product_db' => [
+        'product' => [
             'driver' => 'mysql',
             'host' => env('PRODUCT_DB_HOST', '127.0.0.1'),
             'port' => env('PRODUCT_DB_PORT', '3306'),
@@ -92,7 +92,7 @@ return [
             'engine' => null,
         ],
 
-        'general_db' => [
+        'general' => [
             'driver' => 'mysql',
             'host' => env('GENERAL_DB_HOST', '127.0.0.1'),
             'port' => env('GENERAL_DB_PORT', '3306'),
@@ -107,7 +107,7 @@ return [
             'engine' => null,
         ],
 
-        'feedback_db' => [
+        'feedback' => [
             'driver' => 'mysql',
             'host' => env('FEEDBACK_DB_HOST', '127.0.0.1'),
             'port' => env('FEEDBACK_DB_PORT', '3306'),
