@@ -18,11 +18,11 @@ class DatabaseSeeder extends Seeder
         $this->call([
         ]);
 
-        // User::factory(10)->create();
-
+        // Create admin user
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Admin',
+            'email' => 'admin@baaboo.com',
+            'password' => bcrypt('P@ssw0rd'),
         ]);
     }
 }
