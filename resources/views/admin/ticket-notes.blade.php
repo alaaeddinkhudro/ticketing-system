@@ -119,12 +119,20 @@
         border-radius: 0.375rem;
         padding: 0.75rem;
     }
+    .trix-button-group.trix-button-group--file-tools {
+        display: none;
+    }
 </style>
 @endpush
 
 @push('scripts')
 <script type="text/javascript" src="https://unpkg.com/trix@2.0.8/dist/trix.umd.min.js"></script>
 <script>
+    // Disable file attachments in Trix
+    document.addEventListener('trix-file-accept', function(e) {
+        e.preventDefault();
+    });
+
     document.addEventListener('DOMContentLoaded', function() {
         // Load existing note into Trix editor
         const trixEditor = document.querySelector('trix-editor');
