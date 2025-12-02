@@ -61,4 +61,31 @@ class TicketService
 
         return $allTickets;
     }
+
+    /**
+     * Get ticket by ID from all databases
+     */
+    public function getTicketById(string $id, string $department): ?array
+    {
+        try {
+            $ticket = $this->ticketRepository->getTicketById($department, $id);
+            if ($ticket) {
+                return [
+                    'ticket' => $ticket,
+                    'connection' => $department
+                ];
+            }
+        } catch (\Exception $e) {
+            Log::error('Error fetching ticket from ' . $department . ': ' . $e->getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Add note to ticket
+     */
+    public function addNoteToTicket(string $id, string $note, string $department): void
+    {
+        $this->ticketRepository->addNoteToTicket($department, $id, $note);
+    }
 }

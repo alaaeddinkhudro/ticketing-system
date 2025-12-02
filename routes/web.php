@@ -18,5 +18,7 @@ Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('logo
 // Admin protected routes
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/tickets/{department}/{id}', [DashboardController::class, 'showTicket'])->name('tickets.show');
+    Route::post('/tickets/{department}/{id}/add-note', [DashboardController::class, 'addNote'])->name('tickets.add-note');
 });
 

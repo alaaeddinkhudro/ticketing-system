@@ -59,7 +59,7 @@
                         <td>{{ $ticket->status }}</td>
                         <td>{{ \Carbon\Carbon::parse($ticket->created_at)->format('Y-m-d H:i') }}</td>
                         <td>
-                            <a href="/admin/tickets/{{ $ticket->id }}" class="whitespace-nowrap px-2 py-1 text-xs rounded bg-blue-100 text-blue-800">Add Note</a>
+                            <a href="{{ route('admin.tickets.show', ['department' => $ticket->department, 'id' => $ticket->id]) }}" class="whitespace-nowrap px-2 py-1 text-xs rounded bg-blue-100 text-blue-800">Add Note</a>
                         </td>
                     </tr>
                     @endforeach

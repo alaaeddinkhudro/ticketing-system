@@ -46,4 +46,30 @@ class TicketRepository
             ->get()
             ->toArray();
     }
+
+    /**
+     * Get ticket by ID from a specific database connection
+     */
+    public function getTicketById(string $connectionName, string $id): ?object
+    {
+        return DB::connection($connectionName)
+            ->table('tickets')
+            ->where('id', $id)
+            ->first();
+    }
+
+    /**
+     * Update note for a ticket
+     */
+    public function addNoteToTicket(string $connectionName, string $ticketId, string $note): void
+    {
+        DB::connection($connectionName)
+            ->table('tickets')
+            ->where('id', $ticketId)
+            ->update([
+                'note' => $note,
+                'status' => 'noted',
+                'updated_at' => now(),
+            ]);
+    }
 }
