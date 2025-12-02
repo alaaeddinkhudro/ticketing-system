@@ -21,6 +21,13 @@
             </div>
         @endif
 
+        @if(isset($ticket->error) && $ticket->error)
+            <div class="mb-4 p-4 bg-red-100 text-red-700 rounded-md">
+                <p class="font-semibold">Storage Error:</p>
+                <p>{{ $ticket->error }}</p>
+            </div>
+        @endif
+
         <!-- Ticket Information -->
         <div class="mb-6 p-6 bg-gray-50 rounded-lg">
             <h2 class="text-xl font-semibold mb-4">Ticket Information</h2>
@@ -43,7 +50,11 @@
                 </div>
                 <div>
                     <p class="text-sm text-gray-600">Department</p>
-                    <p class="font-medium">{{ ucfirst($ticket->department) }}</p>
+                    @if(isset($ticket->original_department) && $ticket->original_department)
+                        <p class="font-medium">{{ ucfirst($ticket->original_department) }} <span class="text-xs text-gray-500">(stored in master due to error)</span></p>
+                    @else
+                        <p class="font-medium">{{ ucfirst($ticket->department) }}</p>
+                    @endif
                 </div>
                 <div>
                     <p class="text-sm text-gray-600">Priority</p>

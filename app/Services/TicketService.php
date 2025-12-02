@@ -33,6 +33,8 @@ class TicketService
         } catch (\Exception $e) {
             // Create ticket in main database to not lose the ticket
             $data['error'] = 'Failed to store in department DB: ' . $e->getMessage();
+            $data['department'] = 'master';
+            $data['original_department'] = $departmentKey;
             //log the error
             Log::error($data['error']);
             return $this->ticketRepository->create('master', $data);
