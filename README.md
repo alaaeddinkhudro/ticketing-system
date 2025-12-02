@@ -1,59 +1,248 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Ticket System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based multi-database ticket management system with department-specific storage and admin dashboard.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- ✅ **Multi-Database Architecture** - Each department has its own dedicated database
+- ✅ **UUID Primary Keys** - Prevents ID conflicts across multiple databases
+- ✅ **Robust Error Handling** - Automatic fallback to master database if department database fails
+- ✅ **Admin Dashboard** - DataTables-powered interface for ticket management
+- ✅ **Rich Text Notes** - Trix editor integration for detailed ticket notes
+- ✅ **Department Enum** - Type-safe department management
+- ✅ **Repository Pattern** - Clean architecture with service and repository layers
+- ✅ **Form Request Validation** - Secure input validation
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## System Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.1+
+- Composer
+- Node.js & NPM
+- MySQL 8.0+
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Install Dependencies
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer install
+npm install
+```
 
-## Laravel Sponsors
+### 2. Environment Setup
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Copy `.env.example` to `.env` and configure your database connections:
 
-### Premium Partners
+```env
+# Main Database
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ticket_system
+DB_USERNAME=root
+DB_PASSWORD=
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Department Databases
+TECHNICAL_DB_HOST=127.0.0.1
+TECHNICAL_DB_PORT=3306
+TECHNICAL_DB_DATABASE=technical_db
+TECHNICAL_DB_USERNAME=root
+TECHNICAL_DB_PASSWORD=
 
-## Contributing
+ACCOUNT_DB_HOST=127.0.0.1
+ACCOUNT_DB_PORT=3306
+ACCOUNT_DB_DATABASE=account_db
+ACCOUNT_DB_USERNAME=root
+ACCOUNT_DB_PASSWORD=
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+PRODUCT_DB_HOST=127.0.0.1
+PRODUCT_DB_PORT=3306
+PRODUCT_DB_DATABASE=product_db
+PRODUCT_DB_USERNAME=root
+PRODUCT_DB_PASSWORD=
 
-## Code of Conduct
+GENERAL_DB_HOST=127.0.0.1
+GENERAL_DB_PORT=3306
+GENERAL_DB_DATABASE=general_db
+GENERAL_DB_USERNAME=root
+GENERAL_DB_PASSWORD=
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+FEEDBACK_DB_HOST=127.0.0.1
+FEEDBACK_DB_PORT=3306
+FEEDBACK_DB_DATABASE=feedback_db
+FEEDBACK_DB_USERNAME=root
+FEEDBACK_DB_PASSWORD=
+```
 
-## Security Vulnerabilities
+### 3. Database Migration
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Run migrations for all databases:
+
+```bash
+php artisan migrate
+php artisan migrate --database=technical
+php artisan migrate --database=account
+php artisan migrate --database=product
+php artisan migrate --database=general
+php artisan migrate --database=feedback
+```
+
+### 4. Seed Database
+
+Create admin user and initial data:
+
+```bash
+php artisan db:seed
+```
+
+**Default Admin Credentials:**
+- Email: `admin@baaboo.com`
+- Password: `P@ssw0rd`
+
+**Optional: Seed Technical Department with Dummy Tickets**
+
+To populate the technical database with sample tickets for testing:
+
+```bash
+php artisan db:seed --class=TechnicalTicketsSeeder
+```
+
+This will create 8 sample tickets with various statuses, priorities, and notes.
+
+### 5. Start Development Servers
+
+```bash
+# Terminal 1: Laravel Development Server
+php artisan serve
+
+# Terminal 2: Vite Asset Bundler
+npm run dev
+```
+
+## Access Points
+
+- **Public Ticket Form:** http://localhost:8000
+- **Admin Login:** http://localhost:8000/admin/login
+- **Admin Dashboard:** http://localhost:8000/admin/dashboard
+
+## Architecture Overview
+
+### Multi-Database Strategy
+
+Each department has its own MySQL database for data isolation:
+- `ticket_system` (Master) - Main database with fallback storage
+- `technical_db` - Technical department tickets
+- `account_db` - Account department tickets
+- `product_db` - Product department tickets
+- `general_db` - General inquiry tickets
+- `feedback_db` - Feedback tickets
+
+### Error Handling
+
+When a department database is unavailable:
+1. System attempts to store ticket in department-specific database
+2. On failure, automatically stores in master database
+3. Records error details and original department
+4. Displays error notification in admin dashboard
+
+### Key Design Decisions
+
+**UUID Primary Keys**
+- Prevents ID conflicts when working with multiple databases
+- Ensures unique identifiers across all systems
+- Uses `HasUuids` trait with UUID v7 for chronological ordering
+
+**Repository Pattern**
+- `TicketRepository` - Data access layer
+- `TicketService` - Business logic layer
+- `DashboardController` - Presentation layer
+
+**Database Security**
+- Credentials stored in `.env` file (never committed to version control)
+- Database connections configured in `config/database.php`
+- Supports different credentials per department database
+
+## Adding New Departments
+
+To add a new department, update these 3 files:
+
+1. **`.env`** - Add database connection credentials
+```env
+NEWDEPT_DB_HOST=127.0.0.1
+NEWDEPT_DB_DATABASE=newdept_db
+NEWDEPT_DB_USERNAME=root
+NEWDEPT_DB_PASSWORD=
+```
+
+2. **`config/database.php`** - Add connection configuration
+```php
+'newdept' => [
+    'driver' => 'mysql',
+    'host' => env('NEWDEPT_DB_HOST', '127.0.0.1'),
+    'database' => env('NEWDEPT_DB_DATABASE', 'newdept_db'),
+    'username' => env('NEWDEPT_DB_USERNAME', 'root'),
+    'password' => env('NEWDEPT_DB_PASSWORD', ''),
+    // ... other configs
+],
+```
+
+3. **`app/Enums/DepartmentType.php`** - Add enum case
+```php
+case NEWDEPT = 'newdept';
+```
+
+## Tech Stack
+
+- **Framework:** Laravel 12
+- **Frontend:** Tailwind CSS v4.0.7, Vite
+- **Database:** MySQL with multiple connections
+- **Data Tables:** DataTables v2.3.5 (client-side)
+- **Rich Text Editor:** Trix v2.0.8
+- **Authentication:** Laravel built-in auth
+
+## Project Structure
+
+```
+app/
+├── Enums/
+│   └── DepartmentType.php         # Department enum with helpers
+├── Http/
+│   ├── Controllers/
+│   │   ├── AdminAuthController.php    # Admin login/logout
+│   │   ├── DashboardController.php    # Admin dashboard & notes
+│   │   └── TicketController.php       # Public ticket submission
+│   └── Requests/
+│       ├── LoginRequest.php           # Admin login validation
+│       ├── StoreTicketRequest.php     # Ticket submission validation
+│       └── UpdateTicketNoteRequest.php # Note update validation
+├── Models/
+│   ├── Ticket.php                 # Ticket model with UUID
+│   └── User.php                   # Admin user model
+├── Repositories/
+│   └── TicketRepository.php       # Data access layer
+└── Services/
+    └── TicketService.php          # Business logic layer
+
+database/
+├── migrations/
+│   ├── 2025_11_29_155738_create_tickets_table.php
+│   ├── 2025_11_30_082909_update_id_column_in_tickets_table.php
+│   └── 2025_12_01_000000_add_original_department_column_to_tickets_tables.php
+└── seeders/
+    ├── DatabaseSeeder.php         # Admin user seeder
+    ├── DepartmentSeeder.php       # Department data
+    └── TicketStatusSeeder.php     # Ticket statuses
+
+resources/views/
+├── admin/
+│   ├── dashboard.blade.php        # Ticket list with DataTables
+│   ├── login.blade.php            # Admin login form
+│   └── ticket-notes.blade.php     # Ticket details & notes
+├── layout/
+│   └── master.blade.php           # Master layout
+└── ticket_form.blade.php          # Public ticket submission
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is proprietary software developed for Baaboo.
