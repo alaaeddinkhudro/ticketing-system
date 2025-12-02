@@ -22,8 +22,6 @@ class Ticket extends Model
         'issue',
         'description',
         'department',
-        'error',
-        'status',
         'priority',
     ];
 
